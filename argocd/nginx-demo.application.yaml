@@ -1,0 +1,20 @@
+# Optional: apply on kind-k8s-mgmt after repo is registered in Argo CD.
+#   kubectl apply -f argocd/nginx-demo.application.yaml
+# Or use: argocd app create ... (see README)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/vasansapthagirivasan/k8s-gitops-lab.git
+    targetRevision: master
+    path: apps/nginx/overlays/k8s-app
+  destination:
+    name: k8s-app
+    namespace: demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
