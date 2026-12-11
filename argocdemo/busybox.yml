@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: busybox-demo
+  namespace: default
+spec:
+  containers:
+    - name: busybox
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - "while true; do echo Hello from ArgoCD; sleep 30; done"
